@@ -1,0 +1,33 @@
+---
+import Faq from "../components/Faq.astro";
+import Container from "../components/Container.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <section>
+    <Container>
+      <div class="headline">
+        <h1 class="title-xl">Frequently <br /> Asked Questions</h1>
+        <p class="plain-txt-xl gold">
+          Helpful information to make your stay smooth and comfortable.
+        </p>
+      </div>
+      <Faq />
+      <Faq />
+      <Faq />
+    </Container>
+  </section>
+</Layout>
+
+<style>
+  section {
+    padding: 80px 0;
+  }
+  .headline {
+    margin-bottom: 48px;
+    h1 {
+      margin-bottom: 12px;
+    }
+  }
+</style>

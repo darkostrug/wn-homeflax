@@ -1,0 +1,55 @@
+---
+import BookingCard from "../components/BookingCard.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Container from "../components/Container.astro";
+import DetailsAmenities from "../components/DetailsAmenities.astro";
+import DetailsDescription from "../components/DetailsDescription.astro";
+import DetailsFAQ from "../components/DetailsFAQ.astro";
+import DetailsGallery from "../components/DetailsGallery.astro";
+import DetailsGuestReviews from "../components/DetailsGuestReviews.astro";
+import DetailsHouseRules from "../components/DetailsHouseRules.astro";
+import DetailsMap from "../components/DetailsMap.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <Breadcrumbs />
+  <DetailsGallery />
+  <Container>
+    <div class="details-grid">
+      <div class="content">
+        <DetailsDescription />
+        <DetailsAmenities />
+        <DetailsMap />
+        <DetailsHouseRules />
+        <DetailsGuestReviews />
+        <DetailsFAQ />
+      </div>
+      <div class="book"><BookingCard /></div>
+    </div>
+  </Container>
+</Layout>
+
+<style>
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 60px;
+    .content {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .content {
+      padding-right: 16px;
+    }
+  }
+</style>

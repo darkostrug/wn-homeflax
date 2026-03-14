@@ -1,0 +1,28 @@
+---
+import Faq from "./Faq.astro";
+---
+
+<section>
+  <div class="headline">
+    <h3 class="title-sm">Frequently Asked Questions</h3>
+    <a class="main-button no-icon text-center inverse sm" href="/faq"
+      >View all common questions</a
+    >
+  </div>
+  <Faq />
+</section>
+
+<style>
+  .headline {
+    margin-bottom: 32px;
+  }
+  section {
+    margin-top: 48px;
+  }
+  .headline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+</style>

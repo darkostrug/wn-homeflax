@@ -1,0 +1,227 @@
+---
+import { Grid, Grid3x3, List } from "@lucide/astro";
+import ApartmentCardDetails from "../components/ApartmentCardDetails.astro";
+import Filter from "../components/Filter.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="apartments">
+    <div class="apartments-list">
+      <div class="filter">
+        <Filter />
+        <button class="toggle-button grid" id="toggleView">
+          <div class="grid-icon"><Grid3x3 size={18} /></div>
+          <div class="list-icon"><List size={18} /></div>
+        </button>
+      </div>
+      <div class="list-container">
+        <h2 class="title">Serviced apartments in Zurich</h2>
+        <div class="apartments-results grid-view">
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+          <ApartmentCardDetails />
+        </div>
+      </div>
+    </div>
+    <div class="map">Map</div>
+  </main>
+</Layout>
+
+<style>
+  .apartments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(100vh - 80px);
+  }
+  .apartments-list {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px);
+    .filter {
+      padding: 24px;
+      border-bottom: 1px solid color-mix(in oklab, #041118 10%, transparent);
+      display: flex;
+    }
+    .list-container {
+      padding: 24px;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+    .grid-view {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+  }
+  .title {
+    font-size: 30px;
+    margin-bottom: 24px;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+  }
+
+  .map {
+    display: grid;
+    place-content: center;
+    background-color: rgb(240, 240, 240);
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  @media (max-width: 1300px) {
+    .apartments {
+      grid-template-columns: 1fr;
+      height: initial;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .toggle-button {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .apartments:has(.grid-view) {
+      display: block;
+      height: initial;
+    }
+    .apartments-list {
+      height: initial;
+    }
+    .map {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media (max-width: 1300px) {
+    .apartments:has(.list-view) {
+      display: block;
+      height: initial;
+    }
+    .apartments-list {
+      height: initial;
+    }
+    .map {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .toggle-button {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    border: none;
+    padding: 4px;
+    max-height: 44px;
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: var(--gold);
+    }
+    &.grid {
+      .grid-icon {
+        background-color: var(--blank);
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        color: #041118;
+      }
+    }
+    &.list {
+      .list-icon {
+        background-color: var(--blank);
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        color: #041118;
+      }
+    }
+  }
+</style>
+
+<style>
+  .list-view {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    .apartment-card {
+      flex-direction: row;
+      .image-container {
+        width: 100%;
+        max-width: 260px;
+        border-top-right-radius: 0px;
+        border-bottom-left-radius: 30px;
+        .image {
+          height: 100%;
+        }
+        img {
+          height: 100%;
+          object-fit: cover;
+          border-top-right-radius: 0px;
+          border-bottom-left-radius: 30px;
+        }
+      }
+      .content {
+        flex-grow: 1;
+        display: flex;
+        justify-content: space-between;
+        .info {
+          display: flex;
+          flex-direction: column;
+          padding-top: 0;
+          border: none;
+          justify-content: initial;
+          align-items: flex-end;
+          text-align: right;
+          .info-day {
+            margin-top: 5px;
+          }
+        }
+      }
+    }
+  }
+</style>
+
+<script>
+  const button = document.getElementById("toggleView");
+  const container = document.querySelector(".apartments-results");
+
+  function enforceGridOnMobile() {
+    if (window.innerWidth <= 800) {
+      container.classList.add("grid-view");
+      container.classList.remove("list-view");
+
+      button.classList.add("grid");
+      button.classList.remove("list");
+    }
+  }
+
+  button.addEventListener("click", () => {
+    if (window.innerWidth > 800) {
+      container.classList.toggle("grid-view");
+      container.classList.toggle("list-view");
+
+      if (container.classList.contains("grid-view")) {
+        button.classList.add("grid");
+        button.classList.remove("list");
+      } else {
+        button.classList.add("list");
+        button.classList.remove("grid");
+      }
+    }
+  });
+
+  window.addEventListener("resize", enforceGridOnMobile);
+  window.addEventListener("load", enforceGridOnMobile);
+</script>

@@ -1,0 +1,132 @@
+---
+import Container from "./Container.astro";
+---
+
+<section class="about-home">
+  <Container>
+    <div class="grid">
+      <div class="content">
+        <div class="label gold">A Swiss family in Zurich</div>
+        <h2 class="title-xxl">Hosting, done <br /> personally</h2>
+        <p class="plain-txt-xl gold">
+          HomeFlax is a Swiss family-run hosting company in Zurich, offering
+          quiet, modern serviced apartments in prime locations.
+        </p>
+        <br />
+        <p class="plain-txt-xl gold">
+          We personally manage each apartment from furnishing and maintenance to
+          the small details that make a stay feel effortless. Our spaces reflect
+          the spirit of MerakiSpace: creativity, sustainability, and a warm
+          personal touch.
+        </p>
+        <br />
+        <p class="plain-txt-xl gold">
+          We believe great hosting should feel effortless: clear communication,
+          reliable standards, and a calm experience from start to finish.
+        </p>
+        <div class="buttons">
+          <a href="/about" class="main-button no-icon">Our story</a>
+          <a href="/contact" class="main-button no-icon inverse">Contact us</a>
+        </div>
+      </div>
+      <div class="mini-galery">
+        <div class="mini-galery-grid">
+          <div class="image">
+            <img src="./assets/demo.jpg" alt="1" />
+          </div>
+          <div class="image">
+            <img src="./assets/demo.jpg" alt="1" />
+          </div>
+          <div class="image">
+            <img src="./assets/demo.jpg" alt="1" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .about-home {
+    padding: 80px 0;
+    background: linear-gradient(to right, #faf9f7 50%, #061c23 50%);
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .content {
+      padding-right: 48px;
+      margin-right: 1rem;
+    }
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 48px;
+    }
+    .buttons {
+      margin-top: 48px;
+      display: inline-flex;
+      gap: 1rem;
+    }
+  }
+
+  .mini-galery {
+    padding-left: 48px;
+    margin-left: 1rem;
+    .mini-galery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      .image {
+        img {
+          transition: transform 0.2s ease-in-out;
+        }
+        overflow: hidden;
+        &:nth-child(1) {
+          grid-column: span 2;
+        }
+        &:hover {
+          img {
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .about-home {
+      .content {
+        padding-right: 0;
+      }
+      .mini-galery {
+        padding-left: 0;
+      }
+    }
+  }
+  @media (max-width: 900px) {
+    .about-home {
+      background: #faf9f7;
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 4rem 0;
+      }
+      .content {
+        margin-right: 0;
+      }
+      .mini-galery {
+        margin-left: 0;
+        .mini-galery-grid {
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+        }
+      }
+    }
+  }
+</style>

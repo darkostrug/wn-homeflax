@@ -1,0 +1,49 @@
+---
+import { Users, Bed, MoveDiagonal } from "@lucide/astro";
+---
+
+<section>
+  <h2 class="title-md">The Bellevue Suite</h2>
+  <div class="description gold">
+    <p><MoveDiagonal size={18} />55 m², 3rd floor</p>
+    <p><Bed size={18} />1 Room</p>
+    <p><Bed size={18} />2 Beds</p>
+    <p><Users size={18} />2 People</p>
+  </div>
+  <h3 class="title-sm">Description</h3>
+  <p>
+    Experience the heart of Zurich in this beautifully appointed suite in the
+    historic Old Town. The Bellevue Suite offers a perfect blend of classic
+    Swiss charm and modern comfort, featuring high ceilings, original hardwood
+    floors, and large windows overlooking cobblestone streets.
+  </p>
+  <br />
+  <p>
+    This spacious one-bedroom apartment is ideal for business travelers and
+    couples seeking a premium stay in Zurich's most prestigious neighborhood.
+    Walking distance to Bahnhofstrasse, Lake Zurich, and major corporate
+    offices.
+  </p>
+  <br />
+  <p>
+    The apartment includes a fully equipped kitchen, high-speed internet, and
+    weekly housekeeping service.
+  </p>
+</section>
+
+<style>
+  .description {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    margin-bottom: 32px;
+    font-size: 16px;
+    margin-bottom: 64px;
+    p {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+</style>

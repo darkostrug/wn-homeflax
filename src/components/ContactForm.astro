@@ -1,0 +1,189 @@
+<section>
+  <div class="select">
+    <div class="radio-select">
+      <input type="radio" name="select" id="gI" checked />
+      <label class="gold" for="gI">General inquiry</label>
+    </div>
+    <div class="radio-select">
+      <input type="radio" name="select" id="lS" />
+      <label class="gold" for="lS">Long stay (30+ days)</label>
+    </div>
+  </div>
+
+  <div class="main-form">
+    <div class="form-field">
+      <label class="req" for="">Full name</label>
+      <input type="text" name="" id="" />
+    </div>
+    <div class="form-field">
+      <label class="req" for="">Email</label>
+      <input type="text" name="" id="" />
+    </div>
+    <div class="form-field">
+      <label for="">Phone <span class="gold">(optional)</span></label>
+      <input type="text" name="" id="" />
+    </div>
+    <div class="grid-3">
+      <div class="form-field">
+        <label for="">Check-in <span class="gold">(optional)</span></label>
+        <input type="text" name="" id="" placeholder="dd/mm/yyyy" />
+      </div>
+      <div class="form-field">
+        <label for="">Check-out <span class="gold">(optional)</span></label>
+        <input type="text" name="" id="" placeholder="dd/mm/yyyy" />
+      </div>
+      <div class="form-field">
+        <label for="">Guests <span class="gold">(optional)</span></label>
+        <select name="" id="">
+          <option value="">1</option>
+          <option value="">2</option>
+          <option value="">3</option>
+          <option value="">4+</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-field">
+      <label class="req" for="">Message</label>
+      <textarea name="" id=""></textarea>
+    </div>
+    <label class="custom-checkbox">
+      <input type="checkbox" checked />
+      <span class="checkmark"></span>
+      I agree to the Privacy Policy.<span class="req">*</span>
+    </label>
+    <button class="submit-form main-button no-icon text-center"
+      >Send message</button
+    >
+  </div>
+</section>
+
+<style>
+  .select {
+    display: flex;
+    gap: 1rem;
+  }
+  .radio-select {
+    flex-basis: 100%;
+    input {
+      display: none;
+    }
+    label {
+      width: 100%;
+      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 16px 24px;
+      border: 2px solid color-mix(in oklab, #041118 10%, transparent);
+      border-radius: 10px;
+      font-family: "DM Sans";
+      font-size: 15px;
+      font-weight: 500;
+    }
+    input:checked ~ label {
+      border-color: #041118c7;
+      color: inherit;
+    }
+  }
+
+  .main-form {
+    margin-top: 36px;
+    background-color: var(--blank);
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid color-mix(in oklab, #041118 10%, transparent);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      label {
+        margin-bottom: 8px;
+        span {
+          font-size: 14px;
+        }
+        &.req {
+          &:after {
+            content: "*";
+            margin-left: 4px;
+            color: oklch(63.7% 0.237 25.331);
+          }
+        }
+      }
+      input,
+      select,
+      textarea {
+        border: 1px solid color-mix(in oklab, #041118 10%, transparent);
+        border-radius: 10px;
+        padding: 12px 16px;
+      }
+    }
+    textarea {
+      height: 200px;
+      resize: none;
+    }
+  }
+
+  .grid-3 {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 800px) {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+  }
+
+  .submit-form {
+    padding: 16px !important;
+    font-weight: 500;
+  }
+
+  /* Checkbox */
+  .custom-checkbox {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .custom-checkbox input {
+    display: none;
+  }
+
+  .checkmark {
+    width: 22px;
+    height: 22px;
+    background: #2f4f4f;
+    border-radius: 4px;
+    position: relative;
+    display: inline-block;
+    margin-right: 5px;
+  }
+
+  .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  .custom-checkbox input:not(:checked) + .checkmark::after {
+    display: none;
+  }
+  span.req {
+    color: oklch(63.7% 0.237 25.331);
+  }
+</style>

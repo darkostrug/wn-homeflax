@@ -1,0 +1,84 @@
+---
+import { Bed, Calendar, Users } from "@lucide/astro";
+---
+
+<div class="filter-container">
+  <div class="filter-field">
+    <Calendar size={16} color="#8e7356" />
+    <input type="text" name="" id="" placeholder="dd/mm/yyyy" />
+    <span>—</span>
+    <input type="text" name="" id="" placeholder="dd/mm/yyyy" />
+  </div>
+  <div class="filter-field">
+    <Users size={16} color="#8e7356" />
+    <select name="" id="">
+      <option>1 Guest</option>
+      <option>2 Guest</option>
+      <option>3 Guest</option>
+      <option>4+ Guest</option>
+    </select>
+  </div>
+  <div class="filter-field">
+    <Bed size={16} color="#8e7356" />
+    <select name="" id="">
+      <option>Any beds</option>
+      <option>1 Bedroom</option>
+      <option>2 Bedroom</option>
+      <option>3+ Bedroom</option>
+    </select>
+  </div>
+</div>
+
+<style>
+  .filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    .filter-field {
+      background-color: #f5f5f5;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      svg {
+        flex-shrink: 0;
+      }
+      input,
+      select {
+        background-color: transparent;
+        border: none;
+        width: 100%;
+        line-height: 1;
+        color: #041118;
+      }
+      input {
+        max-width: 11ch;
+        [placeholder] {
+          color: #041118;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 530px) {
+    .filter-container {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      width: 100%;
+      .filter-field {
+        width: 100%;
+      }
+      input,
+      select {
+        max-width: 100% !important;
+      }
+      input:last-child {
+        text-align: right;
+      }
+    }
+  }
+</style>

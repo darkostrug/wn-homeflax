@@ -1,0 +1,107 @@
+---
+import { Mail, MapPin, Phone } from "@lucide/astro";
+---
+
+<div class="direct-contact">
+  <div class="direct-contact-headline">
+    <h3>Direct contact</h3>
+  </div>
+  <div class="direct-contact-content">
+    <div class="direct-contact-row">
+      <div>
+        <div class="icon"><Mail size={20} /></div><p class="gold plain-txt-sm">
+          Email
+        </p>
+      </div>
+      <a href="mailto:contact@homeflax.ch">contact@homeflax.ch</a>
+    </div>
+    <div class="direct-contact-row">
+      <div>
+        <div class="icon"><Phone size={20} /></div><p class="gold plain-txt-sm">
+          Phone
+        </p>
+      </div>
+      <a href="tel:+41 44 333 44 55">+41 44 333 44 55</a>
+    </div>
+    <div class="direct-contact-row">
+      <div>
+        <div class="icon"><MapPin size={20} /></div><p
+          class="gold plain-txt-sm"
+        >
+          Location
+        </p>
+      </div>
+      <a href="mailto:contact@homeflax.ch">Zurich, Switzerland</a>
+    </div>
+  </div>
+  <div class="disclaimer">
+    <p class="plain-txt-sm"><span>Response time:</span> within 24 hours</p>
+  </div>
+</div>
+
+<style>
+  .direct-contact {
+    background-color: var(--blank);
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease;
+    position: sticky;
+    top: calc(80px + 24px);
+    padding: 24px;
+    border: 1px solid color-mix(in oklab, #041118 10%, transparent);
+    .direct-contact-headline {
+      h3 {
+        font-size: 20px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+    }
+  }
+
+  .direct-contact-row {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    border-bottom: 1px solid color-mix(in oklab, #041118 10%, transparent);
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #faf9f7;
+        padding: 8px;
+        border-radius: 6px;
+      }
+    }
+  }
+  a {
+    text-decoration: none;
+    color: initial;
+    margin-top: 12px;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  .disclaimer {
+    background-color: #faf9f7;
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 24px;
+    font-family: "DM Sans";
+    span {
+      font-weight: 600;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .contact-grid {
+      position: static;
+    }
+  }
+</style>

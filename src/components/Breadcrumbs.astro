@@ -1,0 +1,42 @@
+---
+import Container from "./Container.astro";
+---
+
+<Container>
+  <div>
+    <a href="/">Home</a>
+    <a href="/apartments">Apartments</a>
+    <a href="">The Bellevue Suite</a>
+  </div>
+</Container>
+
+<style>
+  div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 24px 0;
+    a {
+      text-decoration: none;
+      color: var(--gold);
+      display: inline-flex;
+      gap: 5px;
+      font-size: 14px;
+      &:last-child {
+        color: #000;
+        &:hover {
+          text-decoration: none;
+          text-underline-offset: 2px;
+        }
+      }
+      &:not(:last-child)::after {
+        content: "/";
+        color: var(--gold);
+      }
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+  }
+</style>

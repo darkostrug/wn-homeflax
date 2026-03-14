@@ -1,0 +1,134 @@
+---
+import {
+  House,
+  KeyRound,
+  MapPin,
+  Paintbrush,
+  Volume2,
+  Wifi,
+} from "@lucide/astro";
+import Container from "./Container.astro";
+---
+
+<section>
+  <Container>
+    <div class="introduction">
+      <h2 class="title-xxl">Thoughtfully <br /> designed stays</h2>
+      <p class="plain-txt-xl gold">
+        Every detail considered. Every moment effortless.
+      </p>
+      <div class="introduction-grid">
+        <div class="card">
+          <div class="icon">
+            <KeyRound color="#fff" size={32} />
+          </div>
+          <h3>Self Check-In</h3>
+          <p class="gold">Arrive on your schedule. No waiting, no hassle.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <MapPin color="#fff" size={32} />
+          </div>
+          <h3>Prime Locations</h3>
+          <p class="gold">Central addresses across Zurich's best districts.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <Volume2 color="#fff" size={32} />
+          </div>
+          <h3>Quiet Comfort</h3>
+          <p class="gold">
+            Designed for rest and focus in the heart of the city.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <Paintbrush color="#fff" size={32} />
+          </div>
+          <h3>Modern Interiors</h3>
+          <p class="gold">
+            Clean lines, natural materials, Swiss craftsmanship.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <Wifi color="#fff" size={32} />
+          </div>
+          <h3>High-Speed WiFi</h3>
+          <p class="gold">Reliable connectivity for work and leisure.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <House color="#fff" size={32} />
+          </div>
+          <h3>Fully Equipped</h3>
+          <p class="gold">
+            Everything you need for a comfortable extended stay.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  section {
+    padding: 80px 0;
+    background-color: #faf9f7;
+    background-image: url(./assets/watermark.png);
+    background-position-x: right;
+    background-position-y: top;
+    background-repeat: no-repeat;
+    background-size: 50%;
+  }
+
+  .title-xxl {
+    margin-bottom: 32px !important;
+  }
+
+  .introduction-grid {
+    padding: clamp(3.125rem, 1.0237rem + 6.7241vw, 8rem) 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 2rem;
+  }
+
+  .card {
+    background-color: var(--blank);
+    padding: 48px;
+    border-radius: 30px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease;
+    cursor: pointer;
+    &:hover {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+      .icon {
+        background-color: var(--brand);
+      }
+    }
+
+    .icon {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: #041118;
+      max-width: 64px;
+      height: 64px;
+      width: 100%;
+      transition: background-color 0.2s ease;
+    }
+
+    h3 {
+      font-size: 30px;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 18px;
+    }
+  }
+</style>

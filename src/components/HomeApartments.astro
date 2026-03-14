@@ -1,0 +1,67 @@
+---
+import ApartmentCard from "./ApartmentCard.astro";
+import Container from "./Container.astro";
+---
+
+<section>
+  <Container>
+    <div class="headline">
+      <h2 class="title-xxl white">Our Featured <br /> Apartments</h2>
+      <div class="headline-details">
+        <p class="plain-txt-xl white">
+          Handpicked apartments in Zurich's most <br /> sought-after locations.
+        </p>
+        <a href="/apartments" class="main-button">View All</a>
+      </div>
+    </div>
+    <div class="grid">
+      <ApartmentCard />
+      <ApartmentCard />
+      <ApartmentCard />
+    </div>
+  </Container>
+</section>
+
+<style>
+  section {
+    padding: 80px 0 160px;
+    background-color: rgb(142, 115, 86);
+    position: relative;
+    &:after {
+      content: "2";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      display: block;
+      background-image: url(./assets/watermark-2.png);
+      background-size: contain;
+      opacity: 0.2;
+    }
+  }
+  .headline {
+    margin-bottom: clamp(3.125rem, 0.2907rem + 9.0698vw, 8rem);
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem 1rem;
+    position: relative;
+    z-index: 1;
+    p {
+      margin-bottom: 32px;
+    }
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    .headline {
+      flex-direction: column;
+    }
+  }
+</style>

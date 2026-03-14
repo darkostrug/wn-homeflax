@@ -1,0 +1,119 @@
+---
+import { Star } from "@lucide/astro";
+---
+
+<section>
+  <div class="headline">
+    <h3 class="title-sm">Guest reviews</h3>
+    <div class="indicator">
+      <Star color="var(--gold)" />
+      <p class="grade">5.0</p>
+      <p class="plain-txt-sm gold">(3 reviews)</p>
+    </div>
+  </div>
+
+  <div class="review-list">
+    <div class="review-list-item">
+      <div class="headline">
+        <div class="user-and-date">
+          <p>Michael Schmidt</p>
+          <p class="date gold plain-txt-sm">February 2026</p>
+        </div>
+        <div class="rating">
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+        </div>
+      </div>
+      <p class="comment">
+        Perfect location in the heart of Zurich. The apartment exceeded our
+        expectations - beautifully furnished and spotlessly clean.
+      </p>
+    </div>
+    <div class="review-list-item">
+      <div class="headline">
+        <div class="user-and-date">
+          <p class="user">Michael Schmidt</p>
+          <p class="date gold plain-txt-sm">February 2026</p>
+        </div>
+        <div class="rating">
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+        </div>
+      </div>
+      <p class="comment">
+        Perfect location in the heart of Zurich. The apartment exceeded our
+        expectations - beautifully furnished and spotlessly clean.
+      </p>
+    </div>
+    <div class="review-list-item">
+      <div class="headline">
+        <div class="user-and-date">
+          <p>Michael Schmidt</p>
+          <p class="date gold plain-txt-sm">February 2026</p>
+        </div>
+        <div class="rating">
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+          <Star size="18px" color="var(--gold)" />
+        </div>
+      </div>
+      <p class="comment">
+        Perfect location in the heart of Zurich. The apartment exceeded our
+        expectations - beautifully furnished and spotlessly clean.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .headline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    .indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .user {
+      margin-bottom: 4px;
+    }
+  }
+
+  .review-list {
+    .review-list-item {
+      padding: 24px 0;
+      &:not(:last-child) {
+        border-bottom: 1px solid color-mix(in oklab, #041118 10%, transparent);
+      }
+      .headline {
+        align-items: center;
+        margin-bottom: 24px;
+        .rating {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+      }
+      .comment {
+        font-style: italic;
+        &::before {
+          content: "“";
+        }
+        &::after {
+          content: "”";
+        }
+      }
+    }
+  }
+</style>

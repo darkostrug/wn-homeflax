@@ -1,0 +1,65 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+import Container from "../components/Container.astro";
+import DirectContact from "../components/DirectContact.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  ><Container>
+    <section class="contact">
+      <div class="headline">
+        <h1 class="title-xl">Contact</h1>
+        <p class="plain-txt-xl gold">
+          Tell us what you need and we'll get back to you shortly.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form">
+          <ContactForm />
+          <a class="faq" href="/faq">Read FAQs</a>
+        </div>
+        <div class="direct-form"><DirectContact /></div>
+      </div>
+    </section>
+  </Container>
+
+  <style>
+    .contact {
+      padding: 80px 0;
+      .headline {
+        margin-bottom: 48px;
+        h1 {
+          margin-bottom: 12px;
+        }
+      }
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 1080px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .faq {
+      text-align: center;
+      display: block;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 15px;
+      opacity: 0.9;
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+  </style>
+</Layout>

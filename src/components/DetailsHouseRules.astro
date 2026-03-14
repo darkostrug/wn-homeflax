@@ -1,0 +1,80 @@
+---
+import { X } from "@lucide/astro";
+---
+
+<section>
+  <h3 class="title-sm">House Rules & Policies</h3>
+  <div class="house-rules">
+    <div>
+      <p class="gold">Check-in</p>
+      <p>3:00 PM - 8:00 PM</p>
+    </div>
+    <div>
+      <p class="gold">Check-out</p>
+      <p>11:00 PM</p>
+    </div>
+    <div>
+      <p class="gold">Pets</p>
+      <p><X size={16} color="oklch(63.7% 0.237 25.331)" />Not allowed</p>
+    </div>
+    <div>
+      <p class="gold">Smoking</p>
+      <p><X size={16} color="oklch(63.7% 0.237 25.331)" /> No smoking</p>
+    </div>
+    <div>
+      <p class="gold">Quiet hours</p>
+      <p>10:00 PM - 7:00 AM</p>
+    </div>
+  </div>
+  <div class="dark-banner">
+    <h3>Family-Run Excellence</h3>
+    <p>
+      Every HomeFlax apartment is personally maintained by our family. We don't
+      outsource care-we take pride in ensuring each space meets the standards
+      we'd expect for ourselves.
+    </p>
+    <br />
+    <p>
+      From the weekly inspections to the smallest details, you'll experience the
+      difference that comes from people who genuinely care about your stay.
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    margin-bottom: 48px;
+  }
+  .house-rules > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid color-mix(in oklab, #041118 10%, transparent);
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+    p {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+
+  .dark-banner {
+    background-color: #061c23;
+    border-radius: 24px;
+    padding: 48px;
+    color: var(--blank);
+    margin-top: 48px;
+    h3 {
+      margin-bottom: 24px;
+      font-size: 30px;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 400;
+    }
+    p{
+      opacity: .85;
+    }
+  }
+</style>

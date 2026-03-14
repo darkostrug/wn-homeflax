@@ -1,0 +1,107 @@
+<section>
+  <h3 class="title-sm">Amenities</h3>
+
+  <div class="group-grid">
+    <div class="group">
+      <h4>Essentials</h4>
+      <ul>
+        <li>Towels</li>
+        <li>Bed linens</li>
+        <li>Soap & shampoo</li>
+        <li>Hot water</li>
+        <li>Heating</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h4>Kitchen</h4>
+      <ul>
+        <li>Towels</li>
+        <li>Bed linens</li>
+        <li>Soap & shampoo</li>
+        <li>Hot water</li>
+        <li>Heating</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h4>Bathroom</h4>
+      <ul>
+        <li>Towels</li>
+        <li>Bed linens</li>
+        <li>Soap & shampoo</li>
+     
+      </ul>
+    </div>
+    <div class="group">
+      <h4>Work & Internet</h4>
+      <ul>
+        <li>Towels</li>
+        <li>Bed linens</li>
+        <li>Soap & shampoo</li>
+        <li>Hot water</li>
+        <li>Heating</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h4>Additional</h4>
+      <ul>
+        <li>Towels</li>
+        <li>Bed linens</li>
+        <li>Soap & shampoo</li>
+        <li>Hot water</li>
+        <li>Heating</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h4>Parking</h4>
+      <ul>
+        <li>Private parking available</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    margin: 48px 0;
+  }
+
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 32px 24px;
+  }
+
+  h4 {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 14px;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    li:not(:last-child) {
+      margin-bottom: 8px;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      &::before {
+        content: "";
+        margin-right: 8px;
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-icon lucide-check"><path d="M20 6 9 17l-5-5"/></svg>');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+    }
+  }
+</style>

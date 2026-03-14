@@ -1,0 +1,142 @@
+---
+import Container from "./Container.astro";
+import { Menu, X } from "@lucide/astro";
+---
+
+<div class="navigation-container">
+  <Container>
+    <nav class="big-screen-nav">
+      <a href="/" class="logo">
+        <img src="./assets/logo.png" alt="HomeFlax" /></a
+      >
+      <ul class="big-nav-links" role="list">
+        <li><a href="/apartments">Apartments</a></li>
+        <li><a href="/zurich">Zurich</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <a class="book-now" href="/book-now">Book now</a>
+      </ul>
+
+      <nav class="small-screen-nav">
+        <input tabindex="-1" type="checkbox" name="mobile-nav" id="mobNav" />
+        <label class="mob-nav-button" for="mobNav"
+          ><Menu class="menu" /><X class="close" /></label
+        >
+        <ul class="small-nav-links" role="list">
+          <li><a href="/apartments">Apartments</a></li>
+          <li><a href="/zurich">Zurich</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <a class="book-now" href="/book-now">Book now</a>
+        </ul>
+      </nav>
+    </nav>
+  </Container>
+</div>
+
+<style>
+  .navigation-container {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background-color: var(--blank);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    .logo img {
+      height: 48px;
+    }
+  }
+  .logo {
+    flex-shrink: 0;
+  }
+
+  .big-screen-nav {
+    display: flex;
+    gap: 3rem;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+    .big-nav-links {
+      display: none;
+      gap: 3rem;
+      align-items: center;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--text-100);
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  .book-now {
+    background-color: var(--text-100);
+    color: var(--blank);
+    padding: 12px 32px;
+    cursor: pointer;
+    border-radius: 50px;
+    width: fit-content;
+    white-space: nowrap;
+    &:hover {
+      text-decoration: none;
+      background-color: var(--text-100-lighter);
+    }
+  }
+
+  /* Mobile navigation styles */
+  .mob-nav-button {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    user-select: none;
+    .close {
+      display: none;
+    }
+  }
+
+  input[type="checkbox"] {
+    display: none;
+    &:checked ~ .small-nav-links {
+      right: 0;
+    }
+    &:checked ~ .mob-nav-button .menu {
+      display: none;
+    }
+    &:checked ~ .mob-nav-button .close {
+      display: block;
+    }
+  }
+
+  .small-screen-nav {
+    .small-nav-links {
+      flex-direction: column;
+      position: fixed;
+      gap: 2rem;
+      background-color: var(--blank);
+      top: 0;
+      right: -100%;
+      max-width: 400px;
+      width: 100%;
+      height: 100vh;
+      padding: 6rem 2rem;
+      transition: right 0.3s ease-in-out;
+      will-change: right;
+      z-index: 1;
+      align-items: center;
+      display: flex;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .small-screen-nav {
+      display: none;
+    }
+    .big-screen-nav > .big-nav-links {
+      display: flex;
+    }
+  }
+</style>

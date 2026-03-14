@@ -1,0 +1,156 @@
+---
+import { ChevronLeft, ChevronRight, Star } from "@lucide/astro/icons/index";
+import Container from "./Container.astro";
+---
+
+<section class="testimonials">
+  <Container>
+    <div class="headline">
+      <div>
+        <p class="label">Guest Stories</p>
+        <h1 class="title-xxl white">What our <br /> guests say</h1>
+      </div>
+      <div class="buttons">
+        <button disabled><ChevronLeft size={32} /></button>
+        <button><ChevronRight size={32} /></button>
+      </div>
+    </div>
+    <div class="quote-block">
+      <div class="quote-details">
+        <div class="stars">
+          <Star color="#e4b17c" />
+          <Star color="#e4b17c" />
+          <Star color="#e4b17c" />
+          <Star color="#e4b17c" />
+          <Star color="#e4b17c" />
+        </div>
+        <p class="author">Daniel S.</p>
+      </div>
+      <p class="quote">
+        "Perfect apartment for my business trip. Self check-in was seamless, and
+        the location couldn't be better. The apartment was immaculate, modern,
+        and had everything I needed for a productive stay."
+      </p>
+    </div>
+    <div class="bullets">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .testimonials {
+    background-color: #203b44;
+    padding: 80px 0;
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--blank);
+      margin-bottom: 24px;
+    }
+  }
+  .quote-block {
+    background-color: var(--blank);
+    padding: 75px;
+    border-radius: 30px;
+    margin: 64px auto 0;
+    width: 80%;
+    margin-left: auto;
+    .quote-details {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .author {
+        font-size: 24px;
+      }
+    }
+    .quote {
+      font-size: clamp(1.275rem, 0.8663rem + 1.6279vw, 2.25rem);
+      font-style: italic;
+      line-height: 1.35;
+      font-weight: 400;
+    }
+  }
+
+  .bullets {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+    span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #ffffff8c;
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      &:hover {
+        background-color: #fff;
+      }
+      &.active {
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          display: inline-block;
+          width: 50px;
+          height: 10px;
+          background-color: var(--blank);
+          border-radius: 5px;
+        }
+      }
+    }
+  }
+
+  .headline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 1rem;
+    button {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255);
+      width: 64px;
+      height: 64px;
+      transition: box-shadow 0.2s ease;
+      border: none;
+      cursor: pointer;
+      &:hover {
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      }
+      &[disabled] {
+        background-color: rgba(255, 255, 255, 0.1);
+        box-shadow: none;
+        svg {
+          color: var(--blank);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .quote-block {
+      width: 100%;
+      padding: 50px;
+    }
+  }
+</style>

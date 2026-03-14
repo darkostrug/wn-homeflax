@@ -1,0 +1,94 @@
+---
+import BookForm from "./BookForm.astro";
+import Container from "./Container.astro";
+---
+
+<header>
+  <div class="hero-text-holder">
+    <div class="apsolute-wrapper">
+      <Container>
+        <h1 class="title-xl white">Your Zurich Stay, <br /> Made Easy</h1>
+          <div class="separator"></div>
+          <p class="plain-txt-xl white">
+            Quiet, modern serviced apartments in premium Zurich locations ideal for
+            business travelers and extended stays.
+            </p>
+          <BookForm />
+      </Container>
+    </div>
+  </div>
+  <div class="hero-image-holder">
+    <img src="./assets/hero.jpg" alt="Hero image" />
+  </div>
+</header>
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(100vh - 80px);
+    position: relative;
+    .hero-text-holder {
+      background-color: var(--brand);
+      height: 100%;
+      place-content: center;
+      padding: 6rem;
+    }
+    .separator {
+      width: 100px;
+      border-bottom: 1px solid var(--blank);
+      margin: 3rem 0;
+      opacity: 0.3;
+    }
+    p {
+      max-width: 70%;
+    }
+
+    .hero-image-holder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  @media (max-width: 800px) {
+    header {
+      grid-template-columns: 1fr;
+      height: initial;
+      p {
+        max-width: 100%;
+      }
+      .hero-image-holder,
+      .hero-text-holder {
+        grid-row: 1 / 2;
+        grid-column: 1/ 1;
+      }
+      .hero-text-holder {
+        position: relative;
+        z-index: 1;
+        background-color: var(--brand-opacity);--brand-opacity
+      }
+      .hero-text-holder{
+        padding: 6rem 1rem ;
+        place-content: initial;
+      }
+    }
+  }
+</style>
+
+
+<style>
+  @media (min-width: 800px){
+    .apsolute-wrapper{
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 10vw;
+    h1, p{
+      max-width: calc(50% - 1rem);
+  
+    }
+  }
+  }
+</style>

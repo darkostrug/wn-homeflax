@@ -1,0 +1,68 @@
+---
+import { ExternalLink, MapPin } from "@lucide/astro";
+---
+
+<section>
+  <h3 class="title-sm">Location</h3>
+  <div class="headline">
+    <p>
+      <span><MapPin size={16} color="var(--gold)" /></span>Bellerivestrasse 15,
+      8008 Zürich, Switzerland
+    </p>
+    <a href="">Open in Maps <ExternalLink size={14} /></a>
+  </div>
+  <div class="map">Map</div>
+</section>
+
+<style>
+  section {
+    margin-bottom: 48px;
+  }
+  .headline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px 24px;
+    margin-bottom: 24px;
+    p {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    a {
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 14px;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .map {
+    display: grid;
+    place-content: center;
+    background-color: rgb(240, 240, 240);
+    text-transform: uppercase;
+    font-size: 12px;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: 24px;
+  }
+
+  @media (max-width: 500px) {
+    .headline {
+      flex-direction: column;
+      align-items: flex-start;
+      a {
+        margin-left: 21px;
+      }
+    }
+    .map {
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>

@@ -1,0 +1,72 @@
+<section>
+  <div class="image">
+    <img src="./assets/demo.jpg" alt="Banner image" />
+  </div>
+  <div class="content">
+    <p class="label">Location</p>
+    <h3 class="title-xxl">Zurich</h3>
+    <p class="subtitle-description">
+      Switzerland's largest city. Global business hub. Cultural epicenter. Where
+      tradition meets innovation.
+    </p>
+    <p class="description">
+      Our apartments are located in Zurich's finest neighborhoods—close to
+      business districts, cultural landmarks, and transport hubs.
+    </p>
+    <a class="main-button" href="#">View Family Apartments</a>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    .image {
+      aspect-ratio: 1 / 1;
+      img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+    .content {
+      padding: 48px;
+      .label {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+      }
+      .subtitle-description {
+        font-size: 24px;
+        margin: 32px 0;
+      }
+      .description {
+        font-size: 20px;
+        color: var(--gold);
+        margin-bottom: 48px;
+      }
+      .separator {
+        border-top: 1px solid var(--gold);
+        width: 64px;
+        margin: 32px 0;
+      }
+    }
+  }
+  @media (max-width: 1200px) {
+    section {
+      grid-template-columns: 1fr;
+      .image {
+        aspect-ratio: 16 / 9;
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      .content {
+        padding: 80px 1rem;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+:root {
+  --text-100: #061c23;
+  --text-100-lighter: #0a2d38;
+  --blank: #ffffff;
+  --brand: #203b44;
+  --brand-opacity: #203b44da;
+  --gold: #8e7356;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.5;
+  font-style: normal;
+  color: #041118;
+}
+
+.title-xl {
+  font-size: clamp(3rem, 1.0938rem + 3.125vw, 3.75rem);
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  line-height: 1.2;
+  font-weight: 300;
+}
+.title-xxl {
+  font-size: clamp(4rem, 1.7733rem + 2.3256vw, 5.75rem);
+  font-weight: 600;
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.title-md {
+  font-size: 36px;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.title-sm {
+  font-size: 24px;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.white {
+  color: var(--blank);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.plain-txt-xl {
+  font-size: 20px;
+}
+
+.plain-txt-sm {
+  font-size: 14px;
+}
+
+.plain-txt-xsm {
+  font-size: 12px;
+}
+
+.main-button {
+  background-color: #061c23f0;
+  color: var(--blank);
+  padding: 14px 32px;
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 50px;
+  gap: 10px;
+  transition: background-color 0.2s ease-in-out;
+  border: 2px solid #061c23;
+  cursor: pointer;
+  &::after {
+    content: "";
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>');
+    background-position: center;
+    background-size: contain;
+    display: inline-block;
+    height: 18px;
+    width: 18px;
+  }
+  &:hover {
+    background-color: #061c23;
+  }
+  &.no-icon {
+    &::after {
+      display: none;
+    }
+  }
+  &.inverse {
+    background-color: transparent;
+    color: #061c23;
+    font-weight: 600;
+    border: 2px solid #061c23;
+    &.sm {
+      border: 1px solid #061c23;
+      padding: 10px 24px;
+      text-transform: capitalize;
+      font-weight: 400;
+      &:hover {
+        background-color: #061c23;
+        color: var(--blank);
+      }
+    }
+  }
+  &.text-center {
+    justify-content: center;
+  }
+}

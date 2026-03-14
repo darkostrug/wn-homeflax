@@ -1,0 +1,173 @@
+---
+import Container from "./Container.astro";
+---
+
+<footer>
+  <Container>
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/">
+          <img src="./assets/logo.svg" alt="Homeflax" /></a
+        >
+        <p class="description">
+          Premium serviced apartments in Zurich. Family-run with Swiss precision
+          and care.
+        </p>
+        <a href="mailto:hello@homeflax.com">hello@homeflax.com</a>
+        <a href="tel:+41 (0)76 726 67 03">+41 (0)76 726 67 03</a>
+        <p class="address">
+          HomeFlax GmbH <br /> Schaffhauserstrasse 361 <br /> 8050 Zürich, Switzerland
+        </p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="/apartments">Apartments</a>
+        <a href="/zurich">Zurich</a>
+        <a href="/about">About</a>
+      </div>
+      <div>
+        <h2>Book</h2>
+        <a href="">Business</a>
+        <a href="">Long Stay</a>
+        <a href="">Family</a>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Contact</a>
+        <a href="">Terms</a>
+      </div>
+    </div>
+    <div class="additional-footer">
+      <p>© 2026 HomeFlax. All rights reserved.</p>
+      <div class="sm-links">
+        <a href="">Instagram</a>
+        <a href="">Linkedin</a>
+        <a href="">Facebook</a>
+      </div>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  footer {
+    background-color: #061c23;
+    padding: 80px 0 48px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 1rem 4rem;
+    > div {
+      display: flex;
+      flex-direction: column;
+      p {
+        color: var(--blank);
+        opacity: 0.5;
+      }
+      a {
+        color: var(--blank);
+        opacity: 0.7;
+      }
+
+      a {
+        text-decoration: none;
+        transition: opacity 0.2s ease-in-out;
+        &:not(:last-of-type) {
+          margin-bottom: 1rem;
+        }
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+    h2 {
+      font-family: "DM Sans", sans-serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 2rem;
+      color: #b5bab4;
+    }
+    .description {
+      padding-bottom: 48px;
+      font-size: 18px;
+    }
+    .address {
+      margin-top: 38px;
+    }
+    .logo {
+      opacity: 1;
+      margin-bottom: 32px !important;
+      img {
+        height: 40px;
+      }
+    }
+  }
+
+  .additional-footer {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 48px;
+    padding-top: 48px;
+    color: var(--blank);
+    opacity: 0.7;
+    p {
+      color: var(--blank);
+      opacity: 0.5;
+      margin-right: auto;
+    }
+    .sm-links {
+      display: flex;
+      gap: 1rem 3rem;
+    }
+    a {
+      color: var(--blank);
+      opacity: 0.7;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s ease-in-out;
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: repeat(3, 1fr);
+      div:nth-child(1) {
+        grid-column: span 3;
+        margin-bottom: 4rem;
+      }
+    }
+    .additional-footer {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      p {
+        margin-right: initial;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      row-gap: 3rem;
+      div:nth-child(1) {
+        grid-column: span 1;
+        margin-bottom: 1rem;
+      }
+    }
+    .additional-footer {
+      align-items: flex-start;
+      .sm-links {
+        flex-direction: column;
+      }
+    }
+  }
+</style>
